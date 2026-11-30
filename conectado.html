@@ -103,7 +103,8 @@
   // Link novo para "Conectar de novo" (permissão desmarcada): vem no fragmento #r=, nunca vai a servidor nenhum.
   const reconectar = (location.hash.match(/[#&]r=([A-Za-z0-9_-]+)/) || [])[1] || "";
   const box = document.getElementById("box");
-  const CODIGO_URL = "https://xpzjwlhrlebdpcybxaxu.supabase.co/functions/v1/codigo-ativacao";
+  const STORAGE_URL = "https://api.usenotinha.com.br/functions/v1/storage-connect";
+  const CODIGO_URL ="https://xpzjwlhrlebdpcybxaxu.supabase.co/functions/v1/codigo-ativacao";
 
   // Chaves vindas do oauth-callback (?erro=). Nas falhas que dá para repetir, o mesmo
   // link do e-mail continua valendo.
@@ -111,7 +112,10 @@
   const SUPORTE = ' Fale com a gente em <a href="contato/" style="color:var(--brand-hover)">usenotinha.com.br/contato</a>';
   const ERROS = {
     cancelado: "Você cancelou a autorização do Google. Sem ela, o Notinha não consegue guardar suas notas no seu Drive." + DE_NOVO,
-    permissao: "Faltou marcar uma permissão. Para o Notinha criar sua planilha, marque todas as caixas na tela " + (provedor === "microsoft" ? "da Microsoft." : "do Google."),
+    // Mesmo texto do e-mail erro_conexao_* (regra de 30/11/2026).
+    permissao: provedor === "microsoft"
+      ? "A conexão com o OneDrive não foi concluída. Na tela da Microsoft, aceite o acesso aos seus arquivos."
+      : "A conexão com o Google Drive não foi concluída. Na tela do Google, marque a caixa de acesso ao Drive.",
     drive: "O Google não deixou criar a pasta Notinha no seu Drive." + DE_NOVO + " Se continuar," + SUPORTE.replace(" Fale", " fale") + ".",
     token: "Não foi possível concluir o acesso ao seu Drive." + DE_NOVO,
     google: "O Google não respondeu como esperado." + DE_NOVO,
@@ -153,10 +157,12 @@
         '<p>' + AVISOS[chave][1] + '</p>';
       return;
     }
-    // Permissão desmarcada: o botão leva direto para conectar de novo (Google: link novo do #r=; OneDrive: /conta/).
+    // Permissão desmarcada: o botão leva direto para conectar de novo com o link novo do #r= (48 h).
+    // Google: página /conectar/. OneDrive: escolha do armazenamento (storage-connect). Sem #r= (backend
+    // antigo): OneDrive vai para /conta/; Google orienta voltar ao e-mail.
     let cta = '<a class="cta" href="index.html">Voltar ao início →</a>';
     if (chave === "permissao") {
-      if (provedor === "microsoft") cta = '<a class="cta" href="conta/">Conectar de novo</a>';
+      if (provedor === "microsoft") cta = '<a class="cta" href="' + (reconectar ? STORAGE_URL + "?t=" + esc(reconectar) : "conta/") + '">Conectar de novo</a>';
       else if (reconectar) cta = '<a class="cta" href="conectar/#t=' + esc(reconectar) + '">Conectar de novo</a>';
       else cta = '<p>Volte ao e-mail e toque outra vez em <b>Conectar meu Google Drive</b>.</p>';
     }
