@@ -5,7 +5,7 @@
   // Captura o token de ativação do fragment e limpa a URL antes de qualquer
   // script de analytics ler location.href.
   window.__t = (location.hash.match(/[#&]t=([^&]+)/) || [])[1] || "";
-  if (window.__t) history.replaceState(null, "", location.pathname);
+  if (window.__t) history.replaceState(null, "", location.pathname + location.search); // tira só o token; ?provider= fica
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -108,10 +108,15 @@
 
   // Chaves vindas do oauth-callback (?erro=). Nas falhas que dá para repetir, o mesmo
   // link do e-mail continua valendo.
-  const DE_NOVO = ' Para tentar de novo, volte ao e-mail e toque outra vez em <b>Conectar meu Google Drive</b>.';
+  const DE_NOVO = provedor === "microsoft"
+    ? ' Para tentar de novo, volte ao e-mail e toque outra vez no botão de conexão.'
+    : ' Para tentar de novo, volte ao e-mail e toque outra vez em <b>Conectar meu Google Drive</b>.';
   const SUPORTE = ' Fale com a gente em <a href="contato/" style="color:var(--brand-hover)">usenotinha.com.br/contato</a>';
   const ERROS = {
-    cancelado: "Você cancelou a autorização do Google. Sem ela, o Notinha não consegue guardar suas notas no seu Drive." + DE_NOVO,
+    cancelado: provedor === "microsoft"
+      ? "Você cancelou a autorização da Microsoft. Sem ela, o Notinha não consegue guardar suas notas no seu OneDrive." + DE_NOVO
+      : "Você cancelou a autorização do Google. Sem ela, o Notinha não consegue guardar suas notas no seu Drive." + DE_NOVO,
+    microsoft: "A Microsoft não respondeu como esperado." + DE_NOVO + " Se continuar," + SUPORTE.replace(" Fale", " fale") + ".",
     // Mesmo texto do e-mail erro_conexao_* (regra de 30/11/2026).
     permissao: provedor === "microsoft"
       ? "A conexão com o OneDrive não foi concluída. Na tela da Microsoft, aceite o acesso aos seus arquivos."
@@ -123,7 +128,9 @@
     expirado: "Este link de conexão expirou." + SUPORTE + " e enviamos um novo.",
     limite: "Este link teve muitas tentativas e foi desativado por segurança." + SUPORTE + " e enviamos um novo.",
     pagamento: "Sua conta ainda não está liberada para conectar o Drive. Se você já pagou," + SUPORTE.replace(" Fale", " fale") + ".",
-    link: "O link de conexão veio incompleto. Volte ao e-mail e toque outra vez em <b>Conectar meu Google Drive</b>.",
+    link: provedor === "microsoft"
+      ? "O link de conexão veio incompleto. Volte ao e-mail e toque outra vez no botão de conexão."
+      : "O link de conexão veio incompleto. Volte ao e-mail e toque outra vez em <b>Conectar meu Google Drive</b>.",
     inesperado: "Algo deu errado por aqui. Tente novamente em instantes.",
   };
   // Não são falhas: o Drive já está (ou está sendo) conectado.
@@ -139,11 +146,14 @@
   }
 
   function sucesso(codigo, email, wa) {
+    const ms = provedor === "microsoft";
     box.innerHTML =
       '<div class="check">&#10003;</div>' +
-      '<h1>Drive conectado!</h1>' +
-      '<p>Criamos a pasta <b>Notinha</b> e a planilha no seu Google Drive' +
-        (email ? ' (<b>' + esc(email) + '</b>)' : '') + '.</p>' +
+      (ms ? '<h1>OneDrive conectado!</h1>' : '<h1>Drive conectado!</h1>') +
+      (ms
+        ? '<p>Criamos a pasta <b>Notinha</b> no seu OneDrive. A planilha do mês (Excel) nasce com a sua primeira nota.</p>'
+        : '<p>Criamos a pasta <b>Notinha</b> e a planilha no seu Google Drive' +
+          (email ? ' (<b>' + esc(email) + '</b>)' : '') + '.</p>') +
       '<p>Último passo: toque no botão e <b>envie a mensagem</b> que abrir, pra ativar seu WhatsApp.</p>' +
       '<a class="cta" href="' + esc(wa) + '">Ativar no WhatsApp →</a>' +
       '<div class="codigo">Código de ativação: <b>' + esc(codigo) + '</b></div>';
@@ -189,6 +199,12 @@
           "https://wa.me/" + BOT_WHATSAPP + "?text=" + encodeURIComponent("ATIVAR " + j.codigo));
       })
       .catch(function () { falha("link"); });
+  } else if (provedor === "microsoft" && params.get("status") === "conectado") {
+    // OneDrive conectado sem o token na página: o código de ativação chega por e-mail.
+    box.innerHTML =
+      '<div class="check">&#10003;</div>' +
+      '<h1>OneDrive conectado!</h1>' +
+      '<p>Criamos a pasta <b>Notinha</b> no seu OneDrive. Enviamos por e-mail o código para ativar no WhatsApp.</p>';
   } else if (codeLegado) {
     sucesso(codeLegado, params.get("email"),
       "https://wa.me/" + BOT_WHATSAPP + "?text=" + encodeURIComponent("ATIVAR " + codeLegado));
