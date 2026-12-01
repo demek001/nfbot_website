@@ -14,6 +14,15 @@ Os arquivos ficam na conta do Google Drive do usuário, não em servidores do No
 - [Planos e assinatura](https://usenotinha.com.br/assinar/): plano Pleno e plano Premium, com o que está incluído em cada um.
 - [Contato](https://usenotinha.com.br/contato/): canal de suporte.
 
+## Páginas para quem precisa comprovar gastos
+
+O Notinha guarda a foto de cada nota no Google Drive do usuário e monta a planilha do mês; no plano Premium, gera um PDF mensal com as fotos das notas e a tabela do mês. O Notinha não conecta no banco, não faz orçamento pelo usuário e só registra o que o usuário manda (foto, PDF ou texto).
+
+- [Prestação de contas da pensão alimentícia](https://usenotinha.com.br/pensao/): para quem administra a pensão do filho e precisa mostrar como o dinheiro foi gasto.
+- [Comprovar despesas para reembolso](https://usenotinha.com.br/reembolso/): para quem precisa apresentar notas à empresa ou à imobiliária para ser reembolsado.
+- [Prestação de contas de curatela, tutela e inventário](https://usenotinha.com.br/prestacao-de-contas/): para curador, tutor e inventariante que prestam contas ao juiz.
+- [Notas do MEI organizadas para o contador](https://usenotinha.com.br/mei/): para MEI que precisa entregar as notas do mês ao contador. O Notinha não emite nota fiscal nem calcula o DAS.
+
 ## Caderninho (blog)
 
 - [Comprovante Pix: Onde Encontrar e Como Guardar](https://usenotinha.com.br/blog/comprovante-pix/): onde localizar o comprovante no banco, como salvar e como organizar para encontrar quando precisar.
