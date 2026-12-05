@@ -25,6 +25,8 @@ O Notinha guarda a foto de cada nota no Google Drive do usuário e monta a plani
 
 ## Caderninho (blog)
 
+- [Revisão de pensão alimentícia: como pedir aumento quando os gastos do seu filho subiram](https://usenotinha.com.br/blog/revisao-de-pensao-alimenticia-aumento/): quando pedir aumento da pensão, o que diz a lei, quanto a inflação levou desde 2024 e como provar que os gastos do filho subiram.
+- [Curatela de idoso: o que é, como pedir e como organizar as contas](https://usenotinha.com.br/blog/curatela-de-idoso-o-que-e-como-funciona/): quando cabe a curatela, quem pode pedir, quem vira curador e como organizar as despesas do idoso para a prestação de contas anual.
 - [Comprovante Pix: Onde Encontrar e Como Guardar](https://usenotinha.com.br/blog/comprovante-pix/): onde localizar o comprovante no banco, como salvar e como organizar para encontrar quando precisar.
 - [Como Organizar Gastos Mensais: Planilha e Modelo Pronto](https://usenotinha.com.br/blog/planilha-de-gastos-mensais/): estrutura de colunas, separação entre despesas fixas e variáveis, fórmula SOMASES e modelo pronto para baixar.
 - [Assistente Financeiro pelo WhatsApp: Guia 2026](https://usenotinha.com.br/blog/controle-financeiro-whatsapp/): como funciona a categoria, critérios de privacidade e comparação factual entre alternativas.
