@@ -499,3 +499,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .cta-fixo.visivel { opacity: 1; transform: none; pointer-events: auto; }
   body.tem-cta-fixo footer { padding-bottom: 96px; }
 }
+
+/* ---------- AVISO JURÍDICO E SUBTÍTULO (dez/2026) ---------- */
+.pergunta h3.p-sub { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 16px; color: var(--accent); margin: 4px 0 8px; }
+.aviso-legal { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; padding: 10px 14px; border-left: 2px solid var(--border); color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+.pergunta p.aviso-legal { font-size: 13.5px; margin-bottom: 0; }
+.aviso-icone { flex-shrink: 0; font-size: 15px; line-height: 1.4; }
