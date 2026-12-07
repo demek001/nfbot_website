@@ -18,7 +18,7 @@
   gtag('config','G-FC1XHM57Z6');
   gtag('config','AW-18331471265');
 </script>
-<!-- Microsoft Clarity: só usa cookies depois de "Aceitar todos" -->
+<!-- Microsoft Clarity: só usa cookies depois de "Aceitar" -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -114,5 +114,6 @@ function dataISO(v){v=(v||"").trim();if(!v)return null;var m=v.match(/^(\d{2})\/
 (function(){function mascaraData(v){v=(v||'').replace(/\D/g,'').slice(0,8);if(v.length>4)return v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);if(v.length>2)return v.slice(0,2)+'/'+v.slice(2);return v}var dn=document.getElementById('nascimento');if(dn)dn.addEventListener('input',function(){this.value=mascaraData(this.value)})})();
 (function(){function mascaraCPF(v){v=(v||'').replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');return v}function mascaraTel(v){v=(v||'').replace(/\D/g,'').slice(0,11);if(v.length<=2)return v;if(v.length<=3)return v.slice(0,2)+' '+v.slice(2);if(v.length<=7)return v.slice(0,2)+' '+v.slice(2,3)+'-'+v.slice(3);return v.slice(0,2)+' '+v.slice(2,3)+'-'+v.slice(3,7)+'-'+v.slice(7)}var cpf=document.getElementById('cpf');if(cpf)cpf.addEventListener('input',function(){this.value=mascaraCPF(this.value)});var wa=document.getElementById('whatsapp');if(wa)wa.addEventListener('input',function(){this.value=mascaraTel(this.value)})})();
 </script>
+<script src="/cookie-bar.js" defer></script>
 </body>
 </html>

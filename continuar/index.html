@@ -19,7 +19,7 @@
   gtag('config','G-FC1XHM57Z6',{page_location:location.origin+location.pathname,ignore_referrer:true});
   gtag('config','AW-18331471265',{page_location:location.origin+location.pathname});
 </script>
-<!-- Microsoft Clarity: só usa cookies depois de "Aceitar todos". Como no Analytics, o código do link (?t=, ?cid=) não vai para o Clarity: a tag só carrega com o endereço já sem ele. -->
+<!-- Microsoft Clarity: só usa cookies depois de "Aceitar". Como no Analytics, o código do link (?t=, ?cid=) não vai para o Clarity: a tag só carrega com o endereço já sem ele. -->
 <script type="text/javascript">
 document.addEventListener('DOMContentLoaded', function(){
     if (/[?&](t|cid)=/.test(location.search)) return;
@@ -232,5 +232,6 @@ footer{padding:32px 0;border-top:1px solid var(--border);color:var(--muted);font
   }).catch(function(){info("Notinha","Não foi possível carregar agora","Verifique a conexão e tente de novo em instantes.","Tentar de novo","/continuar/")});
 })();
 </script>
+<script src="/cookie-bar.js" defer></script>
 </body>
 </html>

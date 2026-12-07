@@ -86,7 +86,7 @@ gtag('set','url_passthrough',true);
 gtag('config','G-FC1XHM57Z6');
 gtag('config','AW-18331471265');
 </script>
-<!-- Microsoft Clarity: só usa cookies depois de "Aceitar todos" -->
+<!-- Microsoft Clarity: só usa cookies depois de "Aceitar" -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -363,38 +363,9 @@ gtag('config','AW-18331471265');
 
 <footer class="footer"><div class="wrap"><span>© 2026 Notinha</span><nav><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a><a href="/">Site principal</a></nav></div></footer>
 
-<!-- Banner de Cookies LGPD: mesmo padrão do site principal -->
-<div id="cookieBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0f1d1b;border-top:1px solid #24413d;padding:18px 20px;z-index:9999;font-family:'DM Sans',sans-serif;color:#f6f4ee;box-shadow:0 -12px 34px rgba(0,0,0,.28)">
-  <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
-    <p style="font-size:13px;line-height:1.5;flex:1;min-width:260px;margin:0;color:#acbab6">Usamos <a href="/cookies.html" style="color:#73d2cc;text-decoration:underline">cookies</a> para melhorar sua experiência. Cookies analíticos e de publicidade dependem do seu consentimento. Veja nossa <a href="/privacidade.html" style="color:#73d2cc;text-decoration:underline">Política de Privacidade</a>.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" onclick="cookieEssenciais()" style="padding:10px 16px;background:transparent;color:#acbab6;border:1px solid #24413d;border-radius:100px;cursor:pointer;font-family:inherit;font-size:13px">Apenas essenciais</button>
-      <button type="button" onclick="cookieAceitar()" style="padding:10px 16px;background:#2aa6a2;color:#fff;border:none;border-radius:100px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px">Aceitar todos</button>
-    </div>
-  </div>
-</div>
 
-<script>
-(function(){
-  try{var c=localStorage.getItem('cookieConsent');if(!c){var b=document.getElementById('cookieBanner');if(b)b.style.display='block';}}catch(e){}
-})();
-function cookieConsentUpdate(v){
-  var s=v==='all'?'granted':'denied';
-  gtag('consent','update',{analytics_storage:s,ad_storage:s,ad_user_data:s,ad_personalization:s});
-}
-function cookieAceitar(){
-  try{localStorage.setItem('cookieConsent','all');}catch(e){}
-  cookieConsentUpdate('all');
-  if(window.clarity)clarity('consentv2',{ad_Storage:'granted',analytics_Storage:'granted'});
-  var b=document.getElementById('cookieBanner');if(b)b.style.display='none';
-  if(typeof gtag==='function')gtag('event','cookie_consent_update',{consent_choice:'all'});
-}
-function cookieEssenciais(){
-  try{localStorage.setItem('cookieConsent','essential');}catch(e){}
-  cookieConsentUpdate('essential');
-  var b=document.getElementById('cookieBanner');if(b)b.style.display='none';
-}
-</script>
+
+
 
 <script>
 (function(){
@@ -440,5 +411,6 @@ function cookieEssenciais(){
 })();
 </script>
 <script src="/cortesia-card.js" defer></script>
+<script src="/cookie-bar.js" defer></script>
 </body>
 </html>

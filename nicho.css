@@ -1,4 +1,4 @@
-/* Páginas de nicho (/pensao/, /reembolso/, /prestacao-de-contas/, /mei/).
+/* Páginas de nicho (/pensao/, /revisao-de-pensao/, /reembolso/, /prestacao-de-contas/, /mei/).
    Base: CSS do index.html; mudou a home, confira aqui. */
 :root {
   --bg: #0d1117;
@@ -448,4 +448,54 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .verdade { padding: 24px 20px; }
   .fecho { font-size: 18px; }
   .cta { padding: 16px 26px; }
+}
+
+/* ---------- FUNIL DE PERGUNTAS (dez/2026) ---------- */
+.hero .ir-perguntas { display: inline-block; color: var(--brand); text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 1px dashed var(--brand); padding-bottom: 2px; }
+.indice { list-style: none; counter-reset: q; display: grid; gap: 10px; max-width: 720px; }
+.indice li { counter-increment: q; }
+.indice a { display: flex; gap: 14px; align-items: baseline; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--accent); text-decoration: none; font-size: 16px; transition: border-color .2s; }
+.indice a::before { content: counter(q); font-family: 'Fraunces', serif; font-weight: 800; color: var(--brand); font-size: 20px; min-width: 16px; }
+.indice a:hover { border-color: var(--brand); }
+.pergunta .wrap { max-width: 760px; }
+.p-num { font-family: 'Fraunces', serif; font-weight: 800; font-size: 15px; color: var(--brand); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.pergunta h2 { margin-bottom: 18px; }
+.curta { font-size: 18px; color: var(--accent); font-weight: 400; line-height: 1.6; margin-bottom: 18px; }
+.pergunta p { color: var(--muted); font-size: 16px; margin-bottom: 14px; }
+.pergunta ul.lista { list-style: none; display: grid; gap: 10px; margin: 6px 0 18px; }
+.pergunta ul.lista li { position: relative; padding-left: 24px; color: var(--muted); font-size: 16px; }
+.pergunta ul.lista li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.pergunta strong { color: var(--accent); font-weight: 600; }
+.pergunta code { font-family: inherit; color: var(--accent); background: var(--surface2); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.pergunta a { color: var(--brand); }
+.fontes { margin-top: 22px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+.fontes span { color: var(--accent); font-weight: 500; }
+.linha-tempo { list-style: none; display: grid; gap: 0; margin: 10px 0 18px; border-left: 2px solid var(--border); padding-left: 0; }
+.linha-tempo li { position: relative; padding: 0 0 16px 22px; color: var(--muted); font-size: 15px; }
+.linha-tempo li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--brand); }
+.linha-tempo li.valor::before { background: var(--brand); }
+.linha-tempo b { display: block; color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.telas { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin: 26px 0 24px; }
+.telas figure { width: 220px; max-width: 44vw; text-align: center; }
+.telas .moldura { border: 8px solid #1f2630; border-radius: 30px; overflow: hidden; background: #000; box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 0 1px var(--border); }
+.telas img { display: block; width: 100%; height: auto; }
+.telas figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; line-height: 1.4; }
+.plano-indicado { background: var(--surface); border: 1px solid var(--brand); border-radius: 16px; padding: 22px 24px; margin: 8px 0 18px; }
+.plano-indicado .rotulo { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--brand); margin-bottom: 6px; }
+.plano-indicado h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; color: var(--accent); margin-bottom: 8px; }
+.plano-indicado p { margin-bottom: 8px; }
+.plano-indicado p:last-child { margin-bottom: 0; }
+.nao-faz { font-size: 15px; }
+#comecar { text-align: center; }
+#comecar .sub { margin-left: auto; margin-right: auto; }
+.cta-fixo { display: none; }
+@media (max-width: 720px) {
+  .curta { font-size: 17px; }
+  .telas { gap: 14px; }
+  .telas figure { max-width: 42vw; }
+  .telas .moldura { border-width: 6px; border-radius: 22px; }
+  .cta-fixo { position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--cookiebar-h, 0px)); z-index: 50; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .cta-fixo.on { display: flex; }
+  .cta-fixo.visivel { opacity: 1; transform: none; pointer-events: auto; }
+  body.tem-cta-fixo footer { padding-bottom: 96px; }
 }
