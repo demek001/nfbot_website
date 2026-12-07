@@ -45,6 +45,14 @@ o caminho é repetir essa fórmula.
 - Interligar: todo post novo linka para 1–2 posts antigos e para a home; atualizar posts antigos com link para o novo.
 - Adicionar cada post novo ao `sitemap.xml` e ao índice `/blog/`.
 - Reaproveitar o padrão do post existente: FAQ no final + schema `FAQPage` + CTA para a lista.
+- **Aviso jurídico ⚖️ (desde 07/12/2026):** todo post que cite lei, juiz ou tribunal leva o aviso abaixo **uma vez**, no fim da última seção de conteúdo que faz a citação (antes do FAQ; nunca dentro do `FAQPage`). Não conta seção de fontes, de FAQ nem "Onde o Notinha ajuda". Post que só usa um tribunal como fonte de um número (ex.: estudo do TST) não precisa.
+  - Pensão, curatela, tutela, prestação de contas: "Estas informações ajudam você a entender o tema. Elas não substituem a orientação de um advogado especialista em direito de família, que é quem avalia o seu caso."
+  - Inventário: igual, com "direito de família e sucessões".
+  - Consumidor (CDC, preço, troca): "...de um advogado ou do Procon, que é quem avalia o seu caso."
+  - Trabalho e reembolso (CLT, 13º): "Estas informações ajudam você a entender o tema. As regras variam conforme o contrato ou a política da empresa. Na dúvida, confirme com o RH ou com um advogado."
+  - MEI e impostos: "...de um contador, que é quem avalia o seu caso."
+  - HTML (estilo inline, para funcionar em qualquer post): `<p class="aviso-legal" style="display:flex;gap:10px;align-items:flex-start;margin:22px 0 10px;padding:10px 14px;border-left:2px solid #30363d;color:#8b949e;font-size:14px;line-height:1.55"><span aria-hidden="true" style="flex-shrink:0">⚖️</span><span>TEXTO</span></p>`
+  - As landing pages do Ads (`/pensao/`, `/revisao-de-pensao/`, `/prestacao-de-contas/`, `/reembolso/`, `/mei/`) têm o mesmo aviso no fim das perguntas 1 a 4.
 
 ## 3. Backlinks e divulgação
 

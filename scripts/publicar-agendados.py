@@ -90,6 +90,22 @@ def inserir_no_sitemap(p):
     return s
 
 
+CITA_LEI = re.compile(
+    r"(?<![\w])(lei|leis|art\.|CDC|CLT|CPC|Código Civil|juiz|juíza|juízo|tribunal|STJ|STF)(?![\w])",
+    re.IGNORECASE,
+)
+
+
+def conferir_aviso_juridico(arquivo):
+    """Regra de 07/12/2026: post que cita lei, juiz ou tribunal leva o aviso ⚖️
+    (class="aviso-legal"). Textos e HTML em SEO-RECOMENDACOES.md. Só avisa no log; não bloqueia."""
+    html = open(arquivo, encoding="utf-8").read()
+    m = re.search(r"<article[^>]*>(.*?)</article>", html, re.S)
+    texto = re.sub(r"<[^>]+>", " ", m.group(1) if m else html)
+    if CITA_LEI.search(texto) and 'class="aviso-legal"' not in html:
+        log("  ! ATENÇÃO: o post cita lei, juiz ou tribunal e não tem o aviso ⚖️ (aviso-legal). Ver SEO-RECOMENDACOES.md.")
+
+
 def main():
     if not os.path.isdir(AGENDADOS):
         log("Nada agendado.")
@@ -115,6 +131,7 @@ def main():
         origem = os.path.join(AGENDADOS, p["slug"])
         destino = os.path.join(RAIZ, "blog", p["slug"])
 
+        conferir_aviso_juridico(os.path.join(origem, "index.html"))
         idx = inserir_no_indice(p)
         sm = inserir_no_sitemap(p)
 
