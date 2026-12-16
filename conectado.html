@@ -120,7 +120,7 @@
     // Mesmo texto do e-mail erro_conexao_* (regra de 30/11/2026).
     permissao: provedor === "microsoft"
       ? "A conexão com o OneDrive não foi concluída. Na tela da Microsoft, aceite o acesso aos seus arquivos."
-      : "A conexão com o Google Drive não foi concluída. Na tela do Google, marque a caixa de acesso ao Drive.",
+      : "A conexão com o Google Drive não foi concluída. Na tela do Google, toque em <b>Continuar</b> para autorizar o acesso ao Drive.",
     drive: "O Google não deixou criar a pasta Notinha no seu Drive." + DE_NOVO + " Se continuar," + SUPORTE.replace(" Fale", " fale") + ".",
     token: "Não foi possível concluir o acesso ao seu Drive." + DE_NOVO,
     google: "O Google não respondeu como esperado." + DE_NOVO,
@@ -159,7 +159,23 @@
       '<div class="codigo">Código de ativação: <b>' + esc(codigo) + '</b></div>';
   }
 
+  // Falhas que se resolvem tentando de novo (16/12/2026): com o link novo do #r=, a página vira
+  // "Falta só 1 toque", com 1 frase e 1 botão que refaz a conexão. Google: /conectar/. OneDrive: storage-connect.
+  const COM_BOTAO = ["cancelado", "permissao", "token", "google", "drive", "banco", "inesperado", "microsoft"];
+  function faltaUmToque() {
+    const ms = provedor === "microsoft";
+    const href = ms ? STORAGE_URL + "?t=" + esc(reconectar) : "conectar/#t=" + esc(reconectar);
+    box.innerHTML =
+      '<div class="check err">!</div>' +
+      '<h1>Falta só 1 toque</h1>' +
+      '<p>' + (ms
+        ? 'Toque no botão e aceite o acesso da Microsoft para o Notinha guardar suas notas no seu OneDrive.'
+        : 'Toque no botão e, na tela do Google, toque em <b>Continuar</b> para o Notinha guardar suas notas no seu Drive.') + '</p>' +
+      '<a class="cta" href="' + href + '">' + (ms ? 'Conectar meu OneDrive' : 'Conectar meu Google Drive') + '</a>';
+  }
+
   function falha(chave) {
+    if (reconectar && COM_BOTAO.indexOf(chave) !== -1) { faltaUmToque(); return; }
     if (AVISOS[chave]) {
       box.innerHTML =
         '<div class="check">&#10003;</div>' +
