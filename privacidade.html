@@ -127,7 +127,7 @@
 <main>
   <div class="wrap">
     <h1>Política de Privacidade</h1>
-    <p class="meta">Vigente desde 26/10/2026 · Em conformidade com a Lei nº 13.709/2018 (LGPD) e Resoluções CD/ANPD nº 15/2024, 18/2024 e 19/2024</p>
+    <p class="meta">Vigente desde 26/10/2026 · Atualizada em 16/12/2026 · Em conformidade com a Lei nº 13.709/2018 (LGPD) e Resoluções CD/ANPD nº 15/2024, 18/2024 e 19/2024</p>
 
     <div class="highlight">
       <p><strong>Resumo em uma linha:</strong> O Notinha trata o mínimo de dados pessoais necessários para organizar suas notas fiscais, salva tudo no <em>seu próprio</em> Google Drive e nunca vende seus dados pessoais.</p>
@@ -163,7 +163,7 @@
       <li><strong>Número de WhatsApp</strong> — para identificar e responder mensagens</li>
       <li><strong>E-mail</strong> — para envio de cobrança, relatórios e suporte</li>
       <li><strong>Nome</strong> — para personalização do atendimento</li>
-      <li><strong>Autorização de acesso ao Google Drive</strong> — via OAuth Google, para criar pastas e planilhas na <em>sua</em> conta</li>
+      <li><strong>Autorização de acesso ao Google Drive</strong> — via OAuth Google, para criar pastas e planilhas na <em>sua</em> conta (detalhes na <a href="#dados-do-google">seção 6</a>)</li>
     </ul>
 
     <h3>3.2. Dados gerados pelo uso do serviço</h3>
@@ -216,10 +216,58 @@
       <li>Compor estatísticas <strong>anonimizadas</strong> de mercado (sem identificação pessoal)</li>
     </ul>
 
-    <h2>6. Compartilhamento de dados</h2>
+    <h2 id="dados-do-google">6. Dados do Google</h2>
+    <p>Ao conectar sua conta Google, o Notinha pede uma única permissão: <strong>ver, criar, editar e apagar só os arquivos do Google Drive que o próprio Notinha criou</strong> (escopo <code>drive.file</code>). O Notinha não acessa os outros arquivos do seu Drive, nem Gmail, contatos, agenda ou Google Fotos.</p>
+
+    <h3>6.1. O que acessamos, para que serve e onde fica</h3>
+    <table>
+      <thead>
+        <tr><th>Dado</th><th>Para que serve</th><th>Onde fica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Arquivos que o Notinha cria no seu Drive: a pasta do Notinha, as subpastas, as fotos das notas e as planilhas</td>
+          <td>Guardar as fotos das notas que você manda pelo WhatsApp; lançar, corrigir, mover e apagar notas nas planilhas; e, quando você pede o relatório em PDF, baixar as fotos das notas para montar o arquivo e enviá-lo a você pelo WhatsApp</td>
+          <td>No seu Google Drive. No nosso banco ficam só os códigos de identificação das pastas e dos arquivos, não o conteúdo. O PDF do relatório é montado na hora e não fica guardado conosco</td>
+        </tr>
+        <tr>
+          <td>E-mail da conta Google conectada (lido do próprio Drive no momento da conexão)</td>
+          <td>Mostrar qual conta está conectada; perceber quando você reconecta com outra conta, para cancelar o acesso da conta antiga; e ajudar você no suporte</td>
+          <td>No nosso banco de dados, em servidores em São Paulo, com acesso restrito</td>
+        </tr>
+        <tr>
+          <td>Autorização de acesso (token do Google)</td>
+          <td>Salvar suas notas no Drive sempre que você manda uma nota, sem pedir login a cada vez</td>
+          <td>No nosso banco de dados, em servidores em São Paulo, com acesso restrito</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>O nome da conta Google não é guardado.</p>
+
+    <h3>6.2. O que não fazemos com dados do Google</h3>
+    <ul>
+      <li>Não vendemos dados do Google.</li>
+      <li>Não usamos dados do Google para anúncios, nem para perfil de publicidade.</li>
+      <li>Não repassamos dados do Google a terceiros, a não ser para entregar a você o que você pediu (como o PDF do relatório pelo WhatsApp), para cumprir a lei ou por ordem judicial.</li>
+      <li>Não enviamos arquivos do seu Drive para provedores de IA. A leitura automática da nota é feita na imagem que você manda pelo WhatsApp, não em arquivos do Drive.</li>
+      <li>Dados do Google não entram nas estatísticas anonimizadas do <a href="#estatisticas">item 7.2</a>.</li>
+      <li>Ninguém da equipe lê os arquivos do seu Drive, a não ser com o seu pedido ou autorização (por exemplo, no suporte), por segurança ou por obrigação legal.</li>
+    </ul>
+
+    <h3>6.3. Como cancelar o acesso</h3>
+    <ul>
+      <li>Você pode remover o acesso do Notinha a qualquer momento em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">myaccount.google.com/connections</a>. A partir daí o Notinha não consegue mais ler nem salvar nada no seu Drive. Os arquivos continuam no seu Drive.</li>
+      <li>Quando sua conta no Notinha é excluída ou anonimizada, apagamos do nosso banco o e-mail da conta Google e a autorização de acesso.</li>
+    </ul>
+
+    <h3>6.4. Uso Limitado</h3>
+    <p>O uso e a transferência, pelo Notinha, de informações recebidas das APIs do Google para qualquer outro app seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
+    <p lang="en"><em>Notinha's use and transfer to any other app of information received from Google APIs will adhere to <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</em></p>
+
+    <h2>7. Compartilhamento de dados</h2>
     <p>Não vendemos seus dados pessoais. Compartilhamos apenas com operadores estritamente necessários para prestar o serviço, mediante contrato firmado nos termos do art. 39 da LGPD:</p>
 
-    <h3>6.1. Operadores de tecnologia</h3>
+    <h3>7.1. Operadores de tecnologia</h3>
     <ul>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform) — entrega de mensagens</li>
       <li><strong>Google</strong> (Drive, Sheets, Apps Script) — armazenamento e processamento</li>
@@ -227,16 +275,16 @@
       <li><strong>Gateway de pagamento</strong> — processamento financeiro (cartão de crédito e PIX)</li>
     </ul>
 
-    <h3>6.2. Dados anonimizados</h3>
+    <h3 id="estatisticas">7.2. Dados anonimizados</h3>
     <p>Estatísticas agregadas (ex.: "preço médio de arroz na região Sudeste em outubro/2026") podem ser compartilhadas ou vendidas a varejistas e fabricantes. Esses dados <strong>não identificam você</strong> em nenhuma hipótese — são números agregados de milhares de usuários, conforme permitido pelo art. 12 da LGPD.</p>
 
-    <h3>6.3. Autoridades públicas</h3>
+    <h3>7.3. Autoridades públicas</h3>
     <p>Compartilharemos dados se obrigados por lei, decisão judicial ou requisição formal de autoridade competente.</p>
 
-    <h2>7. Transferência internacional</h2>
+    <h2>8. Transferência internacional</h2>
     <p>Alguns operadores (Meta, Google, Anthropic, OpenAI, Microsoft) estão sediados fora do Brasil. As transferências internacionais respeitam o Capítulo V da LGPD e a Resolução CD/ANPD nº 19/2024, mediante adoção de <strong>cláusulas-padrão contratuais</strong> e demais garantias previstas no art. 33 da LGPD.</p>
 
-    <h2>8. Tratamento automatizado e direito à revisão</h2>
+    <h2>9. Tratamento automatizado e direito à revisão</h2>
     <p>O Notinha utiliza processos automatizados (IA) para leitura, categorização e geração de insights. Conforme art. 20 da LGPD, você tem direito a:</p>
     <ul>
       <li>Solicitar a <strong>revisão</strong> de decisões tomadas unicamente com base em tratamento automatizado que afetem seus interesses</li>
@@ -244,7 +292,7 @@
     </ul>
     <p>Para exercer esses direitos, escreva para <a href="mailto:privacidade@usenotinha.com.br">privacidade@usenotinha.com.br</a>.</p>
 
-    <h2>9. Seus direitos (LGPD art. 18)</h2>
+    <h2>10. Seus direitos (LGPD art. 18)</h2>
     <p>Você pode, a qualquer momento, exercer os seguintes direitos:</p>
     <ul>
       <li><strong>Confirmação</strong> de que tratamos seus dados</li>
@@ -259,7 +307,7 @@
     </ul>
     <p>Para exercer qualquer direito, envie e-mail para <a href="mailto:privacidade@usenotinha.com.br">privacidade@usenotinha.com.br</a>. Respondemos em até 15 dias.</p>
 
-    <h2>10. Prazo de retenção</h2>
+    <h2>11. Prazo de retenção</h2>
     <ul>
       <li><strong>Dados cadastrais</strong>: enquanto sua assinatura estiver ativa + 5 anos após cancelamento, para cumprir obrigações fiscais</li>
       <li><strong>Dados extraídos das notas</strong>: enquanto sua assinatura estiver ativa</li>
@@ -268,7 +316,7 @@
     </ul>
     <p>Após esses prazos, dados são eliminados ou totalmente anonimizados.</p>
 
-    <h2>11. Segurança e privacy by design</h2>
+    <h2>12. Segurança e privacy by design</h2>
     <p>Aplicamos medidas técnicas e administrativas adequadas para proteger seus dados:</p>
     <ul>
       <li>Criptografia em trânsito (TLS/HTTPS) em todas as comunicações</li>
@@ -279,10 +327,10 @@
       <li><strong>Privacy by design:</strong> a privacidade é considerada desde a concepção de cada nova funcionalidade do serviço</li>
     </ul>
 
-    <h2>12. Incidentes de segurança</h2>
+    <h2>13. Incidentes de segurança</h2>
     <p>Em caso de incidente de segurança que possa acarretar risco ou dano relevante aos titulares, comunicaremos os titulares afetados e a Autoridade Nacional de Proteção de Dados (ANPD) conforme art. 48 da LGPD e Resolução CD/ANPD nº 15/2024, em prazo razoável.</p>
 
-    <h2>13. Cookies e tecnologias similares</h2>
+    <h2>14. Cookies e tecnologias similares</h2>
     <p>O site usa três categorias de cookies:</p>
     <ul>
       <li><strong>Estritamente necessários:</strong> essenciais para o funcionamento do site (sessão, segurança). Não exigem consentimento.</li>
@@ -290,7 +338,7 @@
       <li><strong>Funcionais:</strong> memorizam preferências (idioma, tema). Exigem consentimento.</li>
     </ul>
 
-    <h3>13.1. Microsoft Clarity</h3>
+    <h3>14.1. Microsoft Clarity</h3>
     <p>Usamos o <strong>Microsoft Clarity</strong>, da Microsoft, para entender como as pessoas usam o site: cliques, rolagem, movimentos do mouse, páginas visitadas e dados técnicos do aparelho (tipo, navegador, tamanho da tela). Esses dados podem ser vistos como gravações da navegação e mapas de calor, que usamos para achar erros e partes confusas do site.</p>
     <ul>
       <li><strong>O que não vai para o Clarity:</strong> o que você digita nos campos (nome, e-mail, telefone, CPF, endereço, senha) e os dados da sua conta na página Minha conta são mascarados no seu navegador, antes de qualquer envio. O código dos links de pagamento também não é enviado.</li>
@@ -301,20 +349,20 @@
     <p>Nenhum cookie é usado para publicidade comportamental ou perfilamento publicitário. Você pode gerenciar suas preferências a qualquer momento pelo banner exibido no site ou pelas configurações do seu navegador.</p>
     <p>Detalhes técnicos no <a href="cookies.html">Aviso de Cookies</a>.</p>
 
-    <h2>14. Crianças e adolescentes</h2>
+    <h2>15. Crianças e adolescentes</h2>
     <p>O Notinha não é destinado a menores de 18 anos. Não coletamos dados de menores intencionalmente. Se identificarmos dados de menores, eliminaremos imediatamente.</p>
 
-    <h2>15. Mudanças nesta Política</h2>
+    <h2>16. Mudanças nesta Política</h2>
     <p>Esta Política pode ser atualizada periodicamente. Mudanças relevantes serão comunicadas por e-mail e/ou WhatsApp com pelo menos 30 dias de antecedência. A versão vigente sempre estará disponível neste endereço.</p>
 
-    <h2>16. Contato</h2>
+    <h2>17. Contato</h2>
     <div class="highlight">
       <p><strong>Privacidade e proteção de dados (LGPD):</strong> <a href="mailto:privacidade@usenotinha.com.br">privacidade@usenotinha.com.br</a><br>
       <strong>E-mail (atendimento geral):</strong> <a href="mailto:contato@usenotinha.com.br">contato@usenotinha.com.br</a></p>
       <p style="margin-top: 12px; font-size: 14px; color: var(--muted);">CNPJ 66.824.150/0001-28</p>
     </div>
 
-    <h2>17. Autoridade Nacional</h2>
+    <h2>18. Autoridade Nacional</h2>
     <p>Você também pode apresentar reclamações diretamente à <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>: <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a></p>
   </div>
 </main>
