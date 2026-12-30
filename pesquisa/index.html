@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+  // Lê o código do link e limpa o endereço antes de qualquer outra coisa.
+  // Esta página não tem Analytics nem Clarity: o código dá acesso ao cadastro da pessoa.
+  window.__h = new URLSearchParams(location.hash.slice(1));
+  if (location.hash) history.replaceState(null, "", location.pathname);
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Uma pergunta rápida | Notinha</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/notinha-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--brand:#288A89;--brand-hover:#2EA09E;--text:#e6edf3;--muted:#a3adb8;--accent:#f0f6fc;--danger:#ff7b72}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.55;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:18px 20px;display:flex;justify-content:center;border-bottom:1px solid var(--border)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:22px;color:var(--accent)}
+.logo img{height:32px}
+main{flex:1;width:100%;max-width:480px;margin:0 auto;padding:36px 20px 32px}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:27px;line-height:1.2;color:var(--accent);margin-bottom:12px;text-wrap:balance}
+p{color:var(--muted);margin-bottom:16px}p b{color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.cta{display:block;width:100%;min-height:54px;padding:14px 24px;margin-top:8px;background:#227877;color:#fff;border:0;border-radius:100px;font:600 17px 'DM Sans',sans-serif;cursor:pointer}
+.cta:hover:not(:disabled){background:var(--brand)}.cta:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--brand-hover);outline-offset:2px}
+.erro{color:var(--danger);margin:12px 0 0;min-height:24px}
+a.link{color:#5cc4c2}
+fieldset{border:0}
+.op{display:flex;align-items:center;gap:12px;min-height:54px;padding:12px 16px;margin-bottom:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;cursor:pointer}
+.op input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.op:has(input:checked){border-color:var(--brand-hover);background:#288a8926}
+label.txt{display:block;margin:18px 0 8px}
+textarea{width:100%;min-height:92px;padding:12px 14px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;font:400 16px/1.5 'DM Sans',sans-serif;resize:vertical;margin-bottom:8px}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><img src="/notinha-icon.png" alt="">Notinha</a></header>
+<main id="tela" aria-live="polite"><h1 tabindex="-1">Carregando…</h1></main>
+<footer>© 2026 Notinha · CNPJ 66.824.150/0001-28 · <a href="/privacidade.html">Privacidade</a></footer>
+<script>
+(function () {
+  var API = "https://xpzjwlhrlebdpcybxaxu.supabase.co/functions/v1/email-marketing";
+  var tela = document.getElementById("tela"), t = window.__h.get("t") || "";
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function mostrar(html, foco) { tela.innerHTML = html; if (foco) { var h = tela.querySelector("h1"); h.tabIndex = -1; h.focus(); } }
+  function post(corpo) {
+    corpo.t = t;
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then(function (r) {
+      if (r.status === 404) throw "link";
+      if (!r.ok) throw "falha";
+      return r.json();
+    });
+  }
+  function invalido() { mostrar('<h1>Este link não funcionou</h1><p>Abra de novo pelo e-mail que você recebeu. Se preferir, conte para a gente em <a class="link" href="mailto:contato@usenotinha.com.br">contato@usenotinha.com.br</a>.</p>'); }
+  function semRede() {
+    mostrar('<h1>Não deu para abrir agora</h1><p>Confira a internet e tente de novo.</p><button class="cta" id="denovo">Tentar de novo</button>');
+    document.getElementById("denovo").onclick = iniciar;
+  }
+
+  // Mesma lista de supabase/functions/_shared/email-marketing.ts (MOTIVOS).
+  var MOTIVOS = { esqueci: "Esqueci de mandar as notas", nao_entendi: "Não entendi como usar", deu_errado: "Algo deu errado", preco: "O preço não coube", outra_ferramenta: "Já uso outra planilha ou app", nao_preciso: "Não preciso disso agora" };
+  function obrigado() { mostrar("<h1>Obrigado por contar</h1><p>Sua resposta chegou e ajuda a melhorar o Notinha.</p>", true); }
+  function abrir(j) {
+    if (j.respondida) { obrigado(); return; }
+    var marcado = window.__h.get("m"), ops = "";
+    for (var k in MOTIVOS) ops += '<label class="op"><input type="radio" name="motivo" value="' + k + '"' + (k === marcado ? " checked" : "") + ">" + MOTIVOS[k] + "</label>";
+    mostrar('<form id="f"><fieldset><legend><h1>O que mais pesou para você parar?</h1></legend>' + ops + "</fieldset>" +
+      '<label class="txt" for="c">Quer contar mais? (opcional)</label><textarea id="c" maxlength="1000"></textarea>' +
+      '<button class="cta" id="enviar">Enviar</button><p class="erro" id="erro" role="alert"></p></form>');
+    document.getElementById("f").onsubmit = function (e) {
+      e.preventDefault();
+      var m = tela.querySelector("input[name=motivo]:checked"), erro = document.getElementById("erro"), b = document.getElementById("enviar");
+      erro.textContent = "";
+      if (!m) { erro.textContent = "Escolha uma das opções."; return; }
+      b.disabled = true; b.textContent = "Enviando…";
+      post({ acao: "pesquisa", motivo: m.value, comentario: document.getElementById("c").value }).then(obrigado).catch(function () {
+        b.disabled = false; b.textContent = "Enviar"; erro.textContent = "Não deu certo. Toque de novo em alguns segundos.";
+      });
+    };
+  }
+
+  function iniciar() {
+    if (!/^[A-Za-z0-9_-]{43}$/.test(t)) { invalido(); return; }
+    mostrar("<h1>Carregando…</h1>");
+    post({ acao: "estado" }).then(abrir).catch(function (e) { e === "link" ? invalido() : semRede(); });
+  }
+  iniciar();
+})();
+</script>
+</body>
+</html>
